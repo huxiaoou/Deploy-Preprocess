@@ -54,6 +54,7 @@ universe:
   PL9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
   PF9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
   PR9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  PX9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
   RB9999_SHFE: { "sectorL0": "C", "sectorL1": "BLK" }
   HC9999_SHFE: { "sectorL0": "C", "sectorL1": "BLK" }
   I9999_DCE: { "sectorL0": "C", "sectorL1": "BLK" }
