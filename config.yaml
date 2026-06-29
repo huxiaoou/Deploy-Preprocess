@@ -36,6 +36,8 @@ universe:
   Y9999_DCE: { "sectorL0": "C", "sectorL1": "OIL" }
   OI9999_CZCE: { "sectorL0": "C", "sectorL1": "OIL" }
   RM9999_CZCE: { "sectorL0": "C", "sectorL1": "OIL" }
+  SC9999_INE: { "sectorL0": "C", "sectorL1": "CHM" }
+  LU9999_INE: { "sectorL0": "C", "sectorL1": "CHM" }
   RU9999_SHFE: { "sectorL0": "C", "sectorL1": "CHM" }
   BR9999_SHFE: { "sectorL0": "C", "sectorL1": "CHM" }
   BU9999_SHFE: { "sectorL0": "C", "sectorL1": "CHM" }
@@ -46,8 +48,13 @@ universe:
   EG9999_DCE: { "sectorL0": "C", "sectorL1": "CHM" }
   PP9999_DCE: { "sectorL0": "C", "sectorL1": "CHM" }
   PG9999_DCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  BZ9999_DCE: { "sectorL0": "C", "sectorL1": "CHM" }
   MA9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
   TA9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  PL9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  PF9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  PR9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
+  PX9999_CZCE: { "sectorL0": "C", "sectorL1": "CHM" }
   RB9999_SHFE: { "sectorL0": "C", "sectorL1": "BLK" }
   HC9999_SHFE: { "sectorL0": "C", "sectorL1": "BLK" }
   I9999_DCE: { "sectorL0": "C", "sectorL1": "BLK" }
