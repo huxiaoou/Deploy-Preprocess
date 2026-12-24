@@ -41,8 +41,8 @@ def get_dates_header(bgn: str, end: str, calendar: CCalendar) -> pd.DataFrame:
 
 
 def get_instru_md_data(src_md_data: pd.DataFrame, instru_code: str) -> pd.DataFrame:
-    varity = instru_code.replace("9999", "")
-    return src_md_data.query(f"varity == '{varity}'")
+    productid = instru_code.replace("9999", "")
+    return src_md_data.query(f"productid == '{productid}'")
 
 
 def get_instru_funda_data(src_funda_data: pd.DataFrame, instru_code: str) -> pd.DataFrame:

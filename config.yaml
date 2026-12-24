@@ -81,7 +81,7 @@ src_tables:
     db_name: "contract"
     table_name: "contracts_bar_1day"
     fields:
-      - "varity"
+      - "productid"
       - "open"
       - "high"
       - "low"
