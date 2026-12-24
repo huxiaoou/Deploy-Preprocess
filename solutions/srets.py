@@ -26,17 +26,17 @@ class CSectionReturns(SignalStrategy):
         self.add_clock(milestones="15:00:00")
         self.subscribe_data("pv", self.data_desc_pv.to_args())
         self.subscribe_data("avlb", self.data_desc_avlb.to_args())
-        self.create_factor_table(["opn", "cls", "amt"])
+        self.create_factor_table(["opn", "cls", "turnover"])
 
     def on_clock(self):
         avlb = self.avlb.get_dict("avlb")
-        amt = self.avlb.get_dict("amt")
+        turnover = self.avlb.get_dict("turnover")
         opn = self.pv.get_dict("pre_opn_ret_major")
         cls = self.pv.get_dict("pre_cls_ret_major")
         mkt_data = pd.DataFrame(
             {
                 "avlb": avlb,
-                "amt": amt,
+                "turnover": turnover,
                 "opn": opn,
                 "cls": cls,
             }
@@ -44,13 +44,13 @@ class CSectionReturns(SignalStrategy):
         selected_data = mkt_data.query("avlb > 0")
         selected_data["sector"] = selected_data.index.map(lambda z: self.universe_sector[z])
         res: pd.DataFrame = selected_data.groupby(by="sector").apply(  # type:ignore
-            lambda z: weighted_mean(x=z[["opn", "cls"]], wgt=z["amt"])
+            lambda z: weighted_mean(x=z[["opn", "cls"]], wgt=z["turnover"])
         )
-        res["amt"] = selected_data.groupby(by="sector")["amt"].sum()
+        res["turnover"] = selected_data.groupby(by="sector")["turnover"].sum()
         res = res.loc[self.sectors]  # type:ignore
         self.update_factor("opn", res["opn"])
         self.update_factor("cls", res["cls"])
-        self.update_factor("amt", res["amt"])
+        self.update_factor("turnover", res["turnover"])
 
     def get_rets(self) -> tuple[pd.DataFrame, pd.DataFrame]:
         ret_opn = self.buffers["opn"].to_dataframe()

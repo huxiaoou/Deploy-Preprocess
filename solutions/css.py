@@ -32,26 +32,26 @@ class CCrossSectionStats(SignalStrategy):
 
     def on_clock(self):
         avlb = self.avlb.get_window_df("avlb", self.cfg_css.vma_win)[self.data_desc_avlb.codes]
-        amt = self.pv.get_window_df("amt_major", self.cfg_css.vma_win)[self.data_desc_avlb.codes]
+        turnover = self.pv.get_window_df("turnover_major", self.cfg_css.vma_win)[self.data_desc_avlb.codes]
         ret = self.pv.get_window_df("pre_cls_ret_major", self.cfg_css.vma_win)[self.data_desc_avlb.codes]
         ret2: pd.DataFrame = self.pv.get_window_df("pre_cls_ret_major", self.cfg_css.corr_win)[
             self.data_desc_avlb.codes]
-        size_avlb, size_amt, size_ret, size_ret2 = len(avlb), len(amt), len(ret), len(ret2)
+        size_avlb, size_turnover, size_ret, size_ret2 = len(avlb), len(turnover), len(ret), len(ret2)
         if any(
             [
                 size_avlb < self.cfg_css.vma_win,
-                size_amt < self.cfg_css.vma_win,
+                size_turnover < self.cfg_css.vma_win,
                 size_ret < self.cfg_css.vma_win,
             ]
         ):
-            print(f"[{SFY('WRN')}] {self.time} size of avlb, amt, ret does not match {SFY(self.cfg_css.vma_win)}")
+            print(f"[{SFY('WRN')}] {self.time} size of avlb, turnover, ret does not match {SFY(self.cfg_css.vma_win)}")
             print(f"---{SFY('avlb')}---")
             print(avlb)
-            print(f"---{SFY('amt')}---")
-            print(amt)
+            print(f"---{SFY('turnover')}---")
+            print(turnover)
             print(f"---{SFY('ret')}---")
             print(ret)
-        x, wgt = ret[avlb > 0], amt[avlb > 0]
+        x, wgt = ret[avlb > 0], turnover[avlb > 0]
         volatility = weighted_volatility(x=x, wgt=wgt)
         vma = np.mean(volatility)
         tot_wgt = self.cfg_css.vma_wgt if vma >= self.cfg_css.vma_threshold else 1.0
@@ -60,14 +60,14 @@ class CCrossSectionStats(SignalStrategy):
                 {
                     "avlb": self.avlb.get_dict("avlb"),
                     "return": self.pv.get_dict("pre_cls_ret_major"),
-                    "amt": self.pv.get_dict("amt_major"),
+                    "turnover": self.pv.get_dict("turnover_major"),
                 }
             )
             .query("avlb > 0")
             .fillna(0)
         )
         daily_data["sector"] = daily_data.index.map(lambda z: self.universe_sector[z])
-        w = daily_data["amt"] ** 0.5
+        w = daily_data["turnover"] ** 0.5
         daily_data["weight"] = w / w.sum()
         daily_data["return"] = daily_data["return"] * 100
         var_tot, var_within, var_between = decompose_variance(df=daily_data[["return", "weight", "sector"]])

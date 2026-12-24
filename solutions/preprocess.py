@@ -205,7 +205,7 @@ def process_by_code(
         instru_min_data=instru_min_data,
         instru_funda_data=instru_funda_data,
     )
-    fillna_cols = ["volume_major", "amt_major", "volume_minor", "amt_minor"]
+    fillna_cols = ["volume_major", "turnover_major", "volume_minor", "turnover_minor"]
     merged_data[fillna_cols] = merged_data[fillna_cols].fillna(0)
     merged_data = merged_data[["datetime", "code"] + data_desc_preprocess.fields]
     return merged_data  # type:ignore
@@ -248,7 +248,7 @@ def main_preprocess(
                     "close_major": default_val,
                     "settle_major": default_val,
                     "volume_major": 0,
-                    "amt_major": 0,
+                    "turnover_major": 0,
                     "open_interest_major": default_val,
                     "pre_open_major": default_val,
                     "pre_close_major": default_val,
@@ -264,7 +264,7 @@ def main_preprocess(
                     "close_minor": default_val,
                     "settle_minor": default_val,
                     "volume_minor": 0,
-                    "amt_minor": 0,
+                    "turnover_minor": 0,
                     "open_interest_minor": default_val,
                     "pre_open_minor": default_val,
                     "pre_close_minor": default_val,
