@@ -224,9 +224,7 @@ def main_preprocess(
     bgn, end = span
     bgn_buffer = calendar.get_next_date(bgn, shift=-1)
     data_cpv_loader = CDataLoader(data_desc=data_desc_cpv)
-    src_md_data = data_cpv_loader.load_src_data(bgn=bgn_buffer, end=end).rename(
-        columns={"contractmultiplier": "multiplier"}
-    )
+    src_md_data = data_cpv_loader.load_src_data(bgn=bgn_buffer, end=end)
     data_funda_loader = CDataLoader(data_desc=data_desc_funda)
     src_funda_data = data_funda_loader.load_src_data(bgn=bgn_buffer, end=end)
     dates_header = get_dates_header(bgn, end, calendar)

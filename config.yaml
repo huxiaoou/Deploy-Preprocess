@@ -90,7 +90,7 @@ src_tables:
       - "volume"
       - "turnover"
       - "open_interest"
-      - "contractmultiplier"
+      - "multiplier"
     lag: 20
     data_view_type: data3d
   pv1m:
