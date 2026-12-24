@@ -41,8 +41,8 @@ def get_dates_header(bgn: str, end: str, calendar: CCalendar) -> pd.DataFrame:
 
 
 def get_instru_md_data(src_md_data: pd.DataFrame, instru_code: str) -> pd.DataFrame:
-    varity = instru_code.replace("9999", "")
-    return src_md_data.query(f"varity == '{varity}'")
+    productid = instru_code.replace("9999", "")
+    return src_md_data.query(f"productid == '{productid}'")
 
 
 def get_instru_funda_data(src_funda_data: pd.DataFrame, instru_code: str) -> pd.DataFrame:
@@ -205,7 +205,7 @@ def process_by_code(
         instru_min_data=instru_min_data,
         instru_funda_data=instru_funda_data,
     )
-    fillna_cols = ["volume_major", "amt_major", "volume_minor", "amt_minor"]
+    fillna_cols = ["volume_major", "turnover_major", "volume_minor", "turnover_minor"]
     merged_data[fillna_cols] = merged_data[fillna_cols].fillna(0)
     merged_data = merged_data[["datetime", "code"] + data_desc_preprocess.fields]
     return merged_data  # type:ignore
@@ -224,9 +224,7 @@ def main_preprocess(
     bgn, end = span
     bgn_buffer = calendar.get_next_date(bgn, shift=-1)
     data_cpv_loader = CDataLoader(data_desc=data_desc_cpv)
-    src_md_data = data_cpv_loader.load_src_data(bgn=bgn_buffer, end=end).rename(
-        columns={"contractmultiplier": "multiplier"}
-    )
+    src_md_data = data_cpv_loader.load_src_data(bgn=bgn_buffer, end=end)
     data_funda_loader = CDataLoader(data_desc=data_desc_funda)
     src_funda_data = data_funda_loader.load_src_data(bgn=bgn_buffer, end=end)
     dates_header = get_dates_header(bgn, end, calendar)
@@ -248,7 +246,7 @@ def main_preprocess(
                     "close_major": default_val,
                     "settle_major": default_val,
                     "volume_major": 0,
-                    "amt_major": 0,
+                    "turnover_major": 0,
                     "open_interest_major": default_val,
                     "pre_open_major": default_val,
                     "pre_close_major": default_val,
@@ -264,7 +262,7 @@ def main_preprocess(
                     "close_minor": default_val,
                     "settle_minor": default_val,
                     "volume_minor": 0,
-                    "amt_minor": 0,
+                    "turnover_minor": 0,
                     "open_interest_minor": default_val,
                     "pre_open_minor": default_val,
                     "pre_close_minor": default_val,

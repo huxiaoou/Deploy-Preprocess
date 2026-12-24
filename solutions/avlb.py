@@ -14,21 +14,21 @@ class CFactorAvlb(SignalStrategy):
     def init(self):
         self.add_clock(milestones="15:00:00")
         self.subscribe_data("pv", self.data_desc_pv.to_args())
-        self.create_factor_table(["avlb", "amt"])
+        self.create_factor_table(["avlb", "turnover"])
 
     def on_clock(self):
-        amt = self.pv.get_window_df("amt_major", self.cfg_avlb.window)[self.codes]
-        amt_aver = amt.mean(axis=0)
-        avlb_amt = amt_aver > self.cfg_avlb.threshold
+        turnover = self.pv.get_window_df("turnover_major", self.cfg_avlb.window)[self.codes]
+        turnover_aver = turnover.mean(axis=0)
+        avlb_turnover = turnover_aver > self.cfg_avlb.threshold
 
         vol = self.pv.get_window_df("volume_major", self.cfg_avlb.keep)[self.codes]
         vol_sum = (vol.fillna(0) > 0).sum(axis=0)
         avlb_vol = vol_sum >= min(self.cfg_avlb.keep * 0.95, len(vol))
 
-        avlb_tag = avlb_amt & avlb_vol
+        avlb_tag = avlb_turnover & avlb_vol
         avlb = avlb_tag.astype(int)
         self.update_factor("avlb", avlb)
-        self.update_factor("amt", amt.fillna(0).iloc[-1])
+        self.update_factor("turnover", turnover.fillna(0).iloc[-1])
 
 
 def main_process_avlb(

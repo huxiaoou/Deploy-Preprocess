@@ -81,16 +81,16 @@ src_tables:
     db_name: "contract"
     table_name: "contracts_bar_1day"
     fields:
-      - "varity"
+      - "productid"
       - "open"
       - "high"
       - "low"
       - "close"
       - "settle"
       - "volume"
-      - "amt"
+      - "turnover"
       - "open_interest"
-      - "contractmultiplier"
+      - "multiplier"
     lag: 20
     data_view_type: data3d
   pv1m:
@@ -151,7 +151,7 @@ output_tables:
       - "close_major"
       - "settle_major"
       - "volume_major"
-      - "amt_major"
+      - "turnover_major"
       - "open_interest_major"
       - "pre_open_major"
       - "pre_close_major"
@@ -167,7 +167,7 @@ output_tables:
       - "close_minor"
       - "settle_minor"
       - "volume_minor"
-      - "amt_minor"
+      - "turnover_minor"
       - "open_interest_minor"
       - "pre_open_minor"
       - "pre_close_minor"
@@ -195,7 +195,7 @@ output_tables:
     table_name: "avlb"
     fields:
       - "avlb" # int, 1 for "avlb", 0 for "unavlb"
-      - "amt" # float, amount aka "turnover"
+      - "turnover" # float, amount aka "amt"
     lag: 20
     data_view_type: data3d
   mkt:

@@ -25,16 +25,16 @@ class CFactorMarket(SignalStrategy):
 
     def on_clock(self):
         avlb = self.avlb.get_dict("avlb")
-        amt = self.pv.get_dict("amt_major")
+        turnover = self.pv.get_dict("turnover_major")
         ret = self.pv.get_dict("pre_cls_ret_major")
         mkt_data = pd.DataFrame(
             {
                 "avlb": avlb,
-                "amt": amt,
+                "turnover": turnover,
                 "ret": ret,
             }
         )
-        mkt_data["rel_wgt"] = np.sqrt(mkt_data["amt"].fillna(0))
+        mkt_data["rel_wgt"] = np.sqrt(mkt_data["turnover"].fillna(0))
         selected_data = mkt_data.query("avlb > 0")
         wgt = selected_data["rel_wgt"] / selected_data["rel_wgt"].sum()
         m0 = selected_data["ret"] @ wgt

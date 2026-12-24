@@ -48,7 +48,7 @@ if __name__ == "__main__":
             "close",
             "settle",
             "volume",
-            "amt",
+            "turnover",
             "open_interest",
             "multiplier",
         ]
